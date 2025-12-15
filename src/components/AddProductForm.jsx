@@ -118,8 +118,8 @@ const AddProductForm = ({ product }) => {
           type="submit"
           className={`${
             product
-              ? "bg-blue-500 hover:bg-blue-600"
-              : "bg-green-600 hover:bg-green-700"
+              ? "bg-cyan-600 hover:bg-cyan-700"
+              : "bg-emerald-600 hover:bg-emerald-700"
           } text-white rounded py-2 cursor-pointer w-full flex justify-center items-center`}
         >
           <span className="mr-2">

@@ -2,28 +2,22 @@ const About = () => {
   return (
     <section className="py-10 px-5">
       <div className="container mx-auto">
-        <h1 className="text-5xl font-semibold">About Us</h1>
-        <p className="py-8">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Iure
-          molestiae fuga beatae officiis hic voluptate, maxime sed laborum
-          explicabo dolorem totam consectetur consequatur odio temporibus nulla
-          autem ipsum ut obcaecati velit nobis nemo voluptatibus voluptatem.
-          Modi, eveniet, perferendis sint sed voluptatum delectus, sequi labore
-          iusto dolor placeat neque! Facere laudantium reprehenderit nemo,
-          provident praesentium eos earum minima, harum optio excepturi nam
-          asperiores cumque expedita repudiandae nesciunt! Culpa eum maxime ab
-          architecto, dolorem sed placeat reiciendis ratione qui deleniti sequi
-          laborum odit laudantium perferendis provident exercitationem ad.
-          Recusandae, laboriosam sint voluptate facilis aliquam non beatae odio,
-          maxime nulla, illum minus nostrum?
+        <h1 className="text-5xl font-semibold text-slate-900">
+          About MedEase Pharmacy
+        </h1>
+        <p className="py-8 text-lg text-slate-700 leading-relaxed">
+          MedEase is a digitally enabled medical store built to keep your
+          family healthy with zero hassle. We partner with licensed suppliers,
+          certified pharmacists, and verified logistics partners to guarantee
+          genuine medicines, reliable devices, and temperature-safe deliveries.
+          Every product in our catalog is vetted for quality so you can shop
+          with confidence.
         </p>
-        <p>
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Cupiditate
-          aliquid sed et esse cumque dicta blanditiis ipsa vero recusandae ab
-          tempore eum ipsum temporibus veniam provident incidunt aspernatur
-          ullam, sapiente voluptatum numquam facilis necessitatibus iure
-          reiciendis! Doloribus id aperiam enim rem laudantium, quidem similique
-          quo. Ullam commodi sit excepturi doloremque?
+        <p className="text-lg text-slate-700 leading-relaxed">
+          Beyond orders, we provide personalized guidance, refill reminders, and
+          round-the-clock support. Whether you need daily prescriptions,
+          wellness supplements, or home-care equipment, MedEase makes it simple
+          to get what you need, when you need it.
         </p>
       </div>
     </section>

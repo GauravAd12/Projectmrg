@@ -4,9 +4,9 @@ import config from "../config/config";
 const authToken = localStorage.getItem("authToken");
 
 const api = axios.create({
-  baseURL: `${config.apiUrl}/api`,
+  baseURL: config.apiUrl ? `${config.apiUrl}/api` : "/api",
   headers: {
-    Authorization: `Bearer ${authToken}`
+    Authorization: authToken ? `Bearer ${authToken}` : undefined,
   },
 });
 

@@ -1,6 +1,5 @@
 /* eslint-disable react/prop-types */
 import { Link } from "react-router-dom";
-import headphone from "../assets/headphone.jpg";
 import { BiCart, BiPencil, BiTrash } from "react-icons/bi";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteProductById } from "../redux/product/productActions";
@@ -9,6 +8,9 @@ import Modal from "./Modal";
 import Spinner from "./Spinner";
 import { addProductToCart } from "../redux/cart/cartSlice";
 import { EDIT_ROUTE, PRODUCTS_ROUTE } from "../constants/routes";
+
+const placeholderImage =
+  "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80";
 
 const ProductCard = ({
   id,
@@ -48,34 +50,43 @@ const ProductCard = ({
   }
 
   return (
-    <div className="px-5 py-10 rounded-xl text-center shadow-md border bg-white">
-      <img src={headphone} alt="headphone" className="h-24 w-auto mx-auto" />
-      <div className="rounded-2xl bg-green-500 px-2 w-max mx-auto mt-5">
-        {category}
+    <div className="px-5 py-10 rounded-2xl text-center shadow-md border border-emerald-100 bg-white">
+      <img
+        src={placeholderImage}
+        alt={`${name} packaging`}
+        className="h-28 w-full object-cover rounded-xl mx-auto shadow-sm"
+      />
+      <div className="rounded-full bg-emerald-100 text-emerald-700 px-3 py-1 w-max mx-auto mt-5 text-sm font-semibold">
+        {category || "Health care"}
       </div>
       <h2 className="text-3xl font-semibold mb-3">{name}</h2>
       <div>{brand}</div>
-      <div className={`text-xl text-yellow-600 mb-3`}>${price}</div>
+      <div className="text-xl text-emerald-700 mb-3 font-semibold">
+        ${price}
+      </div>
       <div className="flex justify-between items-center">
-        <Link to={`${id}`} className="text-white bg-black px-5 py-2 rounded">
-          Shop Now
+        <Link
+          to={`${id}`}
+          className="text-white bg-slate-900 px-5 py-2 rounded hover:bg-slate-800 transition"
+        >
+          View Details
         </Link>
         {user ? (
           <div className="flex">
             <button
-              className="text-white bg-green-700 p-3 rounded ml-2"
+              className="text-white bg-emerald-600 hover:bg-emerald-700 p-3 rounded ml-2 transition"
               onClick={addToCart}
             >
               <BiCart />
             </button>
             <Link
               to={`/${PRODUCTS_ROUTE}/${EDIT_ROUTE}/${id}`}
-              className="text-white bg-blue-500 p-3 rounded ml-2"
+              className="text-white bg-cyan-600 hover:bg-cyan-700 p-3 rounded ml-2 transition"
             >
               <BiPencil />
             </Link>
             <button
-              className="text-white bg-red-500 p-3 rounded ml-2"
+              className="text-white bg-rose-500 hover:bg-rose-600 p-3 rounded ml-2 transition"
               onClick={deleteProduct}
             >
               <BiTrash />

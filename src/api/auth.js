@@ -1,24 +1,59 @@
-import api from "./api";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+} from "firebase/auth";
+import { auth } from "../config/firebase";
 
-// asynchronous function
+/**
+ * Firebase login
+ * @param {Object} params
+ * @param {string} params.email
+ * @param {string} params.password
+ */
 const login = async ({ email, password }) => {
-  const response = await api.post(`api/auth/login`, {
-    email,
-    password,
-  });
+  const credential = await signInWithEmailAndPassword(auth, email, password);
+  const token = await credential.user.getIdToken();
 
-  return response;
+  return {
+    data: {
+      token,
+      name: credential.user.displayName,
+      email: credential.user.email,
+      uid: credential.user.uid,
+    },
+  };
 };
 
-async function signUp({ name, email, password, confirmPassword }) {
-  const response = await api.post(`/auth/register`, {
-    name,
+/**
+ * Firebase signup
+ * @param {Object} params
+ * @param {string} params.name
+ * @param {string} params.email
+ * @param {string} params.password
+ * @param {string} params.confirmPassword
+ */
+async function signUp({ name, email, password }) {
+  const credential = await createUserWithEmailAndPassword(
+    auth,
     email,
-    password,
-    confirmPassword,
-  });
+    password
+  );
 
-  return response;
+  if (name) {
+    await updateProfile(credential.user, { displayName: name });
+  }
+
+  const token = await credential.user.getIdToken();
+
+  return {
+    data: {
+      token,
+      name: credential.user.displayName ?? name,
+      email: credential.user.email,
+      uid: credential.user.uid,
+    },
+  };
 }
 
 export { login, signUp };

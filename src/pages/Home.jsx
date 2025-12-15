@@ -18,9 +18,11 @@ const Home = () => {
     <>
       <Hero />
 
-      <section className="py-12 bg-slate-100 px-5">
+      <section className="py-12 bg-gradient-to-b from-slate-50 to-emerald-50 px-5">
         <div className="container mx-auto">
-          <h2 className="text-4xl mb-5">Trending Products</h2>
+          <h2 className="text-4xl mb-5 font-semibold text-slate-900">
+            Featured medical essentials
+          </h2>
           {loading ? (
             <div className="flex items-center justify-center w-100 h-[70vh]">
               <Spinner height="h-20" width="w-20" />

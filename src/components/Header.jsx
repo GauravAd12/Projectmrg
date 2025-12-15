@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { logoutUser } from "../redux/auth/authSlice";
 import { Link, NavLink } from "react-router-dom";
 import navMenu from "../constants/navMenu";
-import { BiCart, BiLogoShopify, BiLogOut, BiMenu } from "react-icons/bi";
+import { BiCart, BiFirstAid, BiLogOut, BiMenu } from "react-icons/bi";
 import CartDropdown from "./CartDropdown";
 import {
   AUTH_ROUTE,
@@ -24,8 +24,8 @@ function Header() {
 
   const linkClass = ({ isActive }) =>
     isActive
-      ? "block py-2 pr-4 pl-3 text-white rounded bg-blue-700 lg:bg-transparent lg:text-blue-700 lg:p-0"
-      : "block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-blue-700 lg:p-0";
+      ? "block py-2 pr-4 pl-3 text-white rounded bg-emerald-600 lg:bg-transparent lg:text-emerald-700 lg:p-0"
+      : "block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-emerald-700 lg:p-0";
 
   function logout() {
     dispatch(logoutUser());
@@ -34,13 +34,13 @@ function Header() {
   }
 
   return (
-    <header className="sticky top-0">
-      <nav className="bg-white border-gray-200 px-4 lg:px-6 py-2.5 shadow">
+    <header className="sticky top-0 z-30">
+      <nav className="bg-white/90 backdrop-blur border-gray-200 px-4 lg:px-6 py-2.5 shadow">
         <div className="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
           <Link to={HOME_ROUTE} className="flex items-center">
-            <BiLogoShopify className="text-5xl mr-2" />
-            <span className="self-center text-xl font-semibold whitespace-nowrap">
-              Shopify
+            <BiFirstAid className="text-5xl mr-2 text-emerald-600" />
+            <span className="self-center text-xl font-semibold whitespace-nowrap text-slate-900">
+              MedEase Pharmacy
             </span>
           </Link>
           <div className="flex items-center lg:order-2">
@@ -62,7 +62,7 @@ function Header() {
                   </div>
                 </div>
                 <button
-                  className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2focus:outline-none flex items-center"
+                  className="text-white bg-emerald-600 hover:bg-emerald-700 focus:ring-4 focus:ring-emerald-200 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 focus:outline-none flex items-center transition"
                   onClick={logout}
                 >
                   <span>Logout</span>
@@ -73,13 +73,13 @@ function Header() {
               <>
                 <NavLink
                   to={`${AUTH_ROUTE}/${LOGIN_ROUTE}`}
-                  className="text-gray-800  hover:bg-gray-50 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 focus:outline-none"
+                  className="text-gray-800  hover:bg-gray-50 focus:ring-4 focus:ring-gray-200 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 focus:outline-none"
                 >
                   Log in
                 </NavLink>
                 <NavLink
                   to={`${AUTH_ROUTE}/${REGISTER_ROUTE}`}
-                  className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 focus:outline-none "
+                  className="text-white bg-emerald-600 hover:bg-emerald-700 focus:ring-4 focus:ring-emerald-200 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 focus:outline-none transition"
                 >
                   Sign Up
                 </NavLink>
